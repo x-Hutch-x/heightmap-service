@@ -4,7 +4,16 @@ from pydantic import BaseModel, Field
 from uuid import uuid4
 import time, threading
 
-app = FastAPI()
+app = FastAPI(
+    title="Heightmap Service",
+    docs_url="/docs",           # make sure Swagger is mounted
+    redoc_url=None,
+    openapi_url="/openapi.json" # explicit openapi path
+)
+
+@app.get("/")
+def health():
+    return {"status": "ok", "service": "heightmap"}
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # later: set to your Base44 app URL
